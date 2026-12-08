@@ -14,6 +14,7 @@ from hollow_forge import SCHEMA_VERSION, __version__
 from hollow_forge.adapters import list_registered_adapters
 from hollow_forge.contracts import AssetRequest, ContractError, JobResult
 from hollow_forge.fixtures import load_fixture
+from hollow_forge.provenance import RunManifest, create_run_manifest, trace_lineage
 from hollow_forge.schemas import load_schema, schemas_dir
 from hollow_forge.workspace import (
     WorkspaceBoundary,
@@ -96,6 +97,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_val.add_argument("path", type=Path, help="Path to JSON contract file")
     p_val.add_argument("--kind", choices=("request", "result"), default="request", help="Contract kind (default: request)")
 
+    p_prov = sub.add_parser("provenance", help="Initialize or inspect run provenance manifests and rights")
+    prov_sub = p_prov.add_subparsers(dest="prov_command", required=True)
+    p_prov_init = prov_sub.add_parser("init", help="Create a local run directory and manifest for a request")
+    p_prov_init.add_argument("request_path", type=Path, help="Path to a validated AssetRequest JSON file")
+    p_prov_init.add_argument("--workspace", type=Path, default=None, help="Workspace root (default: ./workspace)")
+    p_prov_init.add_argument("--run-id", default=None, help="Optional explicit run ID")
+    p_prov_init.add_argument("--workflow-id", default="scaffold-v0.1", help="Workflow identifier")
+    p_prov_inspect = prov_sub.add_parser("inspect", help="Inspect lineage hashes and rights eligibility of a manifest")
+    p_prov_inspect.add_argument("manifest_path", type=Path, help="Path to a RunManifest JSON file")
+    p_prov_inspect.add_argument("--json", action="store_true", help="Output lineage summary as JSON")
+
     p_smoke = sub.add_parser("smoke", help="Run CPU-only offline scaffold verification checks")
     p_smoke.add_argument("--workspace", type=Path, default=None, help="Workspace path for local boundary check")
     p_smoke.add_argument("--no-keep-workspace", action="store_true", help="Do not retain marker after smoke check")
@@ -152,6 +164,56 @@ def main(argv: Sequence[str] | None = None) -> int:
                     f"{res.run_id} [{res.asset_id}, status={res.status}, route={res.route}, "
                     f"artifacts={len(res.artifacts)}]"
                 )
+            return 0
+        except (ContractError, json.JSONDecodeError) as exc:
+            print(f"[FAIL] {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
+
+    if args.command == "provenance" and args.prov_command == "init":
+        if not args.request_path.exists():
+            print(f"[FAIL] Request file not found: {args.request_path}", file=sys.stderr)
+            return 1
+        try:
+            req = AssetRequest.from_json(args.request_path.read_text(encoding="utf-8"))
+            root = args.workspace if args.workspace is not None else default_workspace_root()
+            layout, manifest = create_run_manifest(
+                WorkspaceBoundary(root),
+                req,
+                run_id=args.run_id,
+                workflow_id=args.workflow_id,
+            )
+            print(f"[OK] Run ID      : {manifest.run_id}")
+            print(f"[OK] Asset       : {manifest.asset_id} (profile={manifest.profile}, engine={manifest.engine})")
+            print(f"[OK] Request SHA : {manifest.request_sha256}")
+            print(f"[OK] Workflow SHA: {manifest.workflow_sha256}")
+            print(f"[OK] Rights      : redistribution={manifest.redistribution_allowed}, training={manifest.training_allowed}")
+            print(f"[OK] Manifest    : {layout.manifest_path}")
+            return 0
+        except (ContractError, json.JSONDecodeError) as exc:
+            print(f"[FAIL] {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
+
+    if args.command == "provenance" and args.prov_command == "inspect":
+        if not args.manifest_path.exists():
+            print(f"[FAIL] Manifest file not found: {args.manifest_path}", file=sys.stderr)
+            return 1
+        try:
+            manifest = RunManifest.from_json(args.manifest_path.read_text(encoding="utf-8"))
+            summary = trace_lineage(manifest)
+            if args.json:
+                print(json.dumps(summary, indent=2))
+            else:
+                print(f"Run ID        : {summary['run_id']}")
+                print(f"Asset / Prof  : {summary['asset_id']} ({summary['profile']}, engine={summary['engine']})")
+                print(f"Workflow      : {summary['workflow_id']} (sha256={summary['workflow_sha256'][:16]}...)")
+                print(f"Request SHA   : {summary['request_sha256']}")
+                print(f"Inputs        : {len(summary['inputs'])}")
+                print(f"Redistribute  : {summary['redistribution_allowed']}")
+                print(f"Training      : {summary['training_allowed']}")
+                if summary["hold_reasons"]:
+                    print("Hold reasons  :")
+                    for reason in summary["hold_reasons"]:
+                        print(f"  - {reason}")
             return 0
         except (ContractError, json.JSONDecodeError) as exc:
             print(f"[FAIL] {type(exc).__name__}: {exc}", file=sys.stderr)

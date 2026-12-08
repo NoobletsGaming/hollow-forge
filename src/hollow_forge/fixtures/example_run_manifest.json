@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "run_20261208T100000Z_garden-daisy",
+  "asset_id": "garden-daisy",
+  "profile": "organic",
+  "engine": "godot",
+  "created_at": "2026-12-08T10:00:00+00:00",
+  "tool_versions": {
+    "hollow_forge": "0.1.0",
+    "comfyui": "portable-cu128",
+    "modly": "local",
+    "blender": "5.3.0"
+  },
+  "model_versions": {
+    "style_lora": "strawberry-hollow-v1.1",
+    "style_lora_sha256": "2c4dd68ee07ae59b76ad1ab74e4ed9bafdbd8d8f9bc18aa7c4c0f4a74bafd392",
+    "image_base": "flux-2-klein-4b-fp8",
+    "mesh_3d": "trellis2"
+  },
+  "workflow_id": "comfyui-klein4b-trellis2-v1",
+  "workflow_sha256": "4f3c9f2a1d8b7e6051a2c3d4e5f60718293a4b5c6d7e8f90123456789abcdef0",
+  "request_relpath": "runs/run_20261208T100000Z_garden-daisy/request.json",
+  "request_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "inputs": [
+    {
+      "source_id": "brief-garden-daisy",
+      "origin_type": "project_original",
+      "relative_path": "runs/run_20261208T100000Z_garden-daisy/request.json",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "license": "Project-Owned (NoobletsGaming)",
+      "rights_status": "cleared_owned",
+      "approval_status": "approved",
+      "notes": "Authored brief for Strawberry Hollow garden daisy."
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "concept-2d",
+      "tier": "generated",
+      "relative_path": "runs/run_20261208T100000Z_garden-daisy/artifacts/generated/garden-daisy.png",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "size_bytes": 512000,
+      "rights_status": "cleared_owned",
+      "approval_status": "approved"
+    },
+    {
+      "artifact_id": "delivery-glb",
+      "tier": "redistributable",
+      "relative_path": "runs/run_20261208T100000Z_garden-daisy/artifacts/redistributable/garden-daisy.glb",
+      "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+      "size_bytes": 9460000,
+      "rights_status": "cleared_owned",
+      "approval_status": "approved"
+    }
+  ],
+  "redistribution_allowed": true,
+  "training_allowed": true,
+  "hold_reasons": []
+}

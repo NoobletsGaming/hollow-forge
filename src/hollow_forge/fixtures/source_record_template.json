@@ -1,0 +1,10 @@
+{
+  "source_id": "replace-with-unique-source-id",
+  "origin_type": "third_party",
+  "relative_path": "runs/example-run/inputs/reference.png",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "license": "UNKNOWN — verify source terms before approval",
+  "rights_status": "unknown",
+  "approval_status": "pending",
+  "notes": "Fail-closed default: held from redistribution and training until source rights are verified and approved."
+}
