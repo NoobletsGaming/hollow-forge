@@ -1,0 +1,46 @@
+# Local workspace & runtime artifacts
+workspace/
+.hollow-forge/
+runs/
+exports/
+outputs/
+cache/
+
+# Model weights & heavy 3D/media binaries (allow docs/assets/hollow-forge-hero.png)
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.fbx
+*.obj
+
+# Local secrets & environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+secrets/
+
+# Python, build, test & OS caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+Thumbs.db

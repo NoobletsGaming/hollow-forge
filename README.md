@@ -29,9 +29,30 @@ For example, “Add flowers for bees to land on near the cottage” could lead t
 
 The target is to run inference and asset processing offline after dependencies and model weights are installed. Runs will record the inputs, tool and model versions, and approvals needed to trace an asset and reproduce its workflow. Licensing and redistribution decisions are part of the asset record.
 
+## Quickstart (clean checkout)
+
+Install and verify the repository skeleton on **Python 3.12** with **[`uv`](https://docs.astral.sh/uv/)** — no model weights or GPU are required for the foundation checks:
+
+```bash
+git clone https://github.com/NoobletsGaming/hollow-forge.git
+cd hollow-forge
+uv sync
+
+# Inspect CLI and package metadata
+uv run hollow-forge --help
+uv run hollow-forge --version
+uv run hollow-forge info
+
+# Run offline CPU-only smoke checks and tests
+uv run --offline hollow-forge smoke
+uv run --offline pytest
+```
+
+`hollow-forge smoke` initializes a local `./workspace` directory (`runs/`, `cache/`, `exports/`, `tmp/`). Local workspaces, generated artifacts, model weights, and secrets are ignored by [`.gitignore`](.gitignore) so they stay out of Git.
+
 ## Current status
 
-HollowForge is in the foundation stage. The GitHub roadmap and contribution rules are available now. The runnable CLI, tool integrations, and Asset Inspector workflow are planned work. The first asset pipeline demo will take a reference image through local generation to a viewable GLB.
+HollowForge is in the foundation stage. The GitHub roadmap, contribution rules, and installable Python package/CLI skeleton are available now. Worker integrations, schemas, and Asset Inspector workflows are planned work. The first asset pipeline demo will take a reference image through local generation to a viewable GLB.
 
 - **[Start with the repository scaffold](https://github.com/NoobletsGaming/hollow-forge/issues/1)** for the first implementation task.
 - **[Track the first image-to-GLB demo](https://github.com/NoobletsGaming/hollow-forge/issues/13)** for the first asset pipeline checkpoint.

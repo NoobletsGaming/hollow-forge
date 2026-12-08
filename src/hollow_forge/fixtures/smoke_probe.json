@@ -1,0 +1,12 @@
+{
+  "fixture_id": "m00-a-smoke-probe",
+  "schema_version": "0.1.0",
+  "kind": "scaffold_probe",
+  "requires_gpu": false,
+  "requires_weights": false,
+  "expected_adapters": [
+    "modly",
+    "comfyui",
+    "blender"
+  ]
+}
