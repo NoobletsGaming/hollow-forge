@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1.0",
+  "captured_from": "local-workstation-rtx4070tisuper-16gb",
+  "openapi": {
+    "title": "Modly API",
+    "version": "0.5.2",
+    "route_count": 61
+  },
+  "health": {
+    "status": "ok",
+    "service": "modly"
+  },
+  "models": [
+    {
+      "id": "hunyuan3d-2-1-shape/generate",
+      "name": "Generate Mesh",
+      "version": "1.7.1",
+      "vram_gb": 10,
+      "hf_repo": "tencent/Hunyuan3D-2.1",
+      "tags": ["image-to-3d", "shape", "high-fidelity"],
+      "downloaded": true,
+      "loaded": false,
+      "active": true
+    },
+    {
+      "id": "partcrafter/object",
+      "name": "PartCrafter Object",
+      "version": "1.0.0",
+      "vram_gb": 8,
+      "hf_repo": "wgsxm/PartCrafter",
+      "tags": ["multipart", "untextured"],
+      "downloaded": false,
+      "loaded": false,
+      "active": false
+    },
+    {
+      "id": "partcrafter/scene",
+      "name": "PartCrafter Scene",
+      "version": "1.0.0",
+      "vram_gb": 8,
+      "hf_repo": "wgsxm/PartCrafter-Scene",
+      "tags": ["multipart", "scene"],
+      "downloaded": false,
+      "loaded": false,
+      "active": false
+    },
+    {
+      "id": "partcrafter/rmbg",
+      "name": "PartCrafter RMBG Preprocess",
+      "version": "1.0.0",
+      "vram_gb": 8,
+      "hf_repo": "briaai/RMBG-1.4",
+      "tags": ["non-commercial", "rmbg"],
+      "downloaded": false,
+      "loaded": false,
+      "active": false
+    },
+    {
+      "id": "trellis2/generate",
+      "name": "Generate Mesh",
+      "version": "1.0.9",
+      "vram_gb": 8,
+      "hf_repo": "Aero-Ex/Trellis2-GGUF",
+      "tags": ["image-to-3d", "gguf", "quantized"],
+      "downloaded": true,
+      "loaded": false,
+      "active": false
+    },
+    {
+      "id": "trellis2/refine",
+      "name": "Texture Mesh",
+      "version": "1.0.9",
+      "vram_gb": 8,
+      "hf_repo": "Aero-Ex/Trellis2-GGUF",
+      "tags": ["image-to-3d", "gguf", "quantized", "pbr-texture"],
+      "downloaded": true,
+      "loaded": false,
+      "active": false
+    }
+  ],
+  "optimize_ops": [
+    "repair",
+    "repair_mesh",
+    "decimate",
+    "smooth",
+    "inspect_mesh",
+    "suggest_fixes",
+    "recenter",
+    "drop_to_ground",
+    "auto_orient",
+    "normalize_scale",
+    "set_real_scale",
+    "prepare_for_printing",
+    "prepare_for_game",
+    "prepare_for_web"
+  ],
+  "extension_errors": {}
+}

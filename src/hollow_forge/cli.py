@@ -12,6 +12,7 @@ from pathlib import Path
 
 from hollow_forge import SCHEMA_VERSION, __version__
 from hollow_forge.adapters import list_registered_adapters
+from hollow_forge.adapters.modly import FixtureModlyTransport, ModlyAdapter, ModlyError
 from hollow_forge.contracts import AssetRequest, ContractError, JobResult
 from hollow_forge.fixtures import load_fixture
 from hollow_forge.provenance import RunManifest, create_run_manifest, trace_lineage
@@ -107,6 +108,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_prov_inspect = prov_sub.add_parser("inspect", help="Inspect lineage hashes and rights eligibility of a manifest")
     p_prov_inspect.add_argument("manifest_path", type=Path, help="Path to a RunManifest JSON file")
     p_prov_inspect.add_argument("--json", action="store_true", help="Output lineage summary as JSON")
+
+    p_modly = sub.add_parser("modly", help="Inspect or run local Modly 3D workflows")
+    modly_sub = p_modly.add_subparsers(dest="modly_command", required=True)
+    p_modly_disc = modly_sub.add_parser("discover", help="Discover Modly API version, models, and mesh ops")
+    p_modly_disc.add_argument("--url", default="http://127.0.0.1:8765", help="Local Modly FastAPI base URL")
+    p_modly_disc.add_argument("--fixture", action="store_true", help="Replay bundled capability snapshot offline")
+    p_modly_disc.add_argument("--json", action="store_true", help="Output discovery report as JSON")
 
     p_smoke = sub.add_parser("smoke", help="Run CPU-only offline scaffold verification checks")
     p_smoke.add_argument("--workspace", type=Path, default=None, help="Workspace path for local boundary check")
@@ -218,6 +226,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         except (ContractError, json.JSONDecodeError) as exc:
             print(f"[FAIL] {type(exc).__name__}: {exc}", file=sys.stderr)
             return 1
+
+    if args.command == "modly" and args.modly_command == "discover":
+        adapter = (
+            ModlyAdapter(transport=FixtureModlyTransport())
+            if args.fixture
+            else ModlyAdapter(base_url=args.url)
+        )
+        try:
+            report = adapter.discover()
+        except ModlyError as exc:
+            print(f"[FAIL] {type(exc).__name__}: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            print(json.dumps(report.to_dict(), indent=2))
+        else:
+            print(f"Modly API {report.api_version} ({report.route_count} routes, service={report.service})")
+            print("Models:")
+            for m in report.models:
+                state = "downloaded" if m.downloaded else "not-downloaded"
+                print(f"  - {m.id:<30} v{m.version:<6} [{state}] ({m.hf_repo})")
+            print(f"Optimize ops ({len(report.optimize_ops)}): {', '.join(report.optimize_ops)}")
+            print(f"Extension errors: {len(report.extension_errors)}")
+        return 0
 
     if args.command == "smoke":
         summary = run_smoke_check(

@@ -18,9 +18,11 @@ def test_smoke_probe_fixture_is_cpu_only() -> None:
 
 
 def test_registered_adapters_are_available_stubs() -> None:
-    adapters = list_registered_adapters()
-    assert [a.name for a in adapters] == ["modly", "comfyui", "blender"]
-    assert all(a.implemented is False for a in adapters)
+    adapters = {a.name: a for a in list_registered_adapters()}
+    assert list(adapters.keys()) == ["modly", "comfyui", "blender"]
+    assert adapters["modly"].implemented is True
+    assert adapters["comfyui"].implemented is False
+    assert adapters["blender"].implemented is False
 
 
 def test_schemas_dir_exists() -> None:
