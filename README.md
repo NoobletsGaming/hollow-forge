@@ -1,5 +1,9 @@
 # HollowForge
 
+![A chibi fairy traces a golden cottage with her wand beneath a pink flower lantern in the HollowForge Design Atelier](docs/assets/hollow-forge-hero.png)
+
+**[Read the HollowForge vision](vision.md)** for the full plan, from the first concept to assets that grow, move, and respond in Godot.
+
 HollowForge is the planned local-first 3D asset pipeline for **Strawberry Hollow**. Its goal is to turn an asset brief into a game-ready asset that fits the game's art direction and behaves as intended. A local AI director will search the existing library and scene, explain what it can reuse, and coordinate the tools needed to fill the gaps.
 
 An asset brief describes what the player should see and what the asset should do. A garden daisy might need independently moving leaves, a bloom animation, and a landing point for bees. A doorframe might need accurate scale, a useful pivot, and collision geometry. Those requirements guide how HollowForge selects, builds, and verifies each asset.
