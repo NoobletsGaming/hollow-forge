@@ -1,5 +1,3 @@
-# HollowForge
-
 ![A chibi fairy traces a golden cottage with her wand beneath a pink flower lantern in the HollowForge Design Atelier](docs/assets/hollow-forge-hero.png)
 
 **[Read the HollowForge vision](vision.md)** for the full plan, from the first concept to assets that grow, move, and respond in Godot.
