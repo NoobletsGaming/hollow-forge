@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NoobletsGaming/hollow-forge/schemas/job_result.schema.json",
+  "title": "HollowForge JobResult",
+  "description": "Versioned execution envelope for HollowForge runs, artifacts, provenance, and typed errors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "asset_id",
+    "status",
+    "route",
+    "profile",
+    "artifacts",
+    "provenance",
+    "error"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "run_id": { "type": "string", "minLength": 1 },
+    "asset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["queued", "running", "succeeded", "failed", "needs_review", "cancelled"]
+    },
+    "route": {
+      "type": "string",
+      "enum": ["reuse", "adapt", "assemble", "extend", "generate"]
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["static", "articulated", "organic", "creature"]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "relative_path", "sha256", "size_bytes", "mime_type"],
+        "properties": {
+          "kind": { "type": "string", "minLength": 1 },
+          "relative_path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "size_bytes": { "type": "integer", "minimum": 0 },
+          "mime_type": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_sha256",
+        "schema_version",
+        "tool_versions",
+        "model_versions",
+        "seed",
+        "started_at",
+        "finished_at",
+        "duration_seconds",
+        "peak_vram_gb"
+      ],
+      "properties": {
+        "request_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "schema_version": { "type": "string", "const": "0.1.0" },
+        "tool_versions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "model_versions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "seed": { "type": ["integer", "null"] },
+        "started_at": { "type": "string", "minLength": 1 },
+        "finished_at": { "type": ["string", "null"] },
+        "duration_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "peak_vram_gb": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "error": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["code", "message", "stage", "retryable", "details"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "VALIDATION_ERROR",
+            "UNSUPPORTED_SCHEMA_VERSION",
+            "INCOMPATIBLE_RIGGING",
+            "UNSAFE_OUTPUT_PATH",
+            "DEPENDENCY_MISSING",
+            "WORKER_FAILED",
+            "VRAM_EXCEEDED",
+            "TIMEOUT",
+            "QA_FAILED"
+          ]
+        },
+        "message": { "type": "string", "minLength": 1 },
+        "stage": { "type": "string", "minLength": 1 },
+        "retryable": { "type": "boolean" },
+        "details": { "type": "object" }
+      }
+    }
+  }
+}

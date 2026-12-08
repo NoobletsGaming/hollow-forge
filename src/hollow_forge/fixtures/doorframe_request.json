@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "asset_id": "cottage-doorframe",
+    "family_id": "cottage-architecture",
+    "display_name": "Honey Wood Cottage Doorframe",
+    "category": "architecture",
+    "tags": ["cottage", "woodwork", "static", "doorway"]
+  },
+  "profile": "static",
+  "dimensions": {
+    "width_m": 1.1,
+    "depth_m": 0.25,
+    "height_m": 2.15,
+    "unit": "meters",
+    "pivot": "bottom_center"
+  },
+  "behaviour": {
+    "rigging_mode": "none",
+    "movable_parts": [],
+    "animations": [],
+    "sockets": ["door_hinge_left", "door_latch_right"],
+    "collision": "box"
+  },
+  "parts": [
+    {
+      "part_id": "frame_body",
+      "role": "structural_frame",
+      "movable": false,
+      "detachable": false,
+      "parent_socket": null
+    }
+  ],
+  "output": {
+    "format": "glb",
+    "relative_path": "exports/architecture/cottage-doorframe.glb",
+    "target_engine": "godot",
+    "include_collision": true,
+    "include_rig": false
+  },
+  "budgets": {
+    "max_triangles": 15000,
+    "max_texture_size": 2048,
+    "max_vram_gb": 16.0,
+    "max_runtime_seconds": 240,
+    "max_retries": 1
+  },
+  "brief": {
+    "prompt": "strawberryhollow. An upright rectangular honey wood open cottage doorway frame with a thick pegged top lintel, two carved vertical posts, and a low flush sill, elevated three-quarter view against a plain warm ivory background.",
+    "style_lora_release": "strawberry-hollow-v1.1"
+  }
+}

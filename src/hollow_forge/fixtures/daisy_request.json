@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1.0",
+  "identity": {
+    "asset_id": "garden-daisy",
+    "family_id": "daisy-family",
+    "display_name": "Strawberry Hollow Garden Daisy",
+    "category": "flora",
+    "tags": ["garden", "flower", "botanical", "harvestable", "bee-landing"]
+  },
+  "profile": "organic",
+  "dimensions": {
+    "width_m": 0.24,
+    "depth_m": 0.24,
+    "height_m": 0.35,
+    "unit": "meters",
+    "pivot": "bottom_center"
+  },
+  "behaviour": {
+    "rigging_mode": "procedural_botanical",
+    "movable_parts": ["leaf_left", "leaf_right", "flower_head", "petal_ring"],
+    "animations": ["grow", "bloom", "sway"],
+    "sockets": ["stem_top", "leaf_socket_left", "leaf_socket_right", "bee_landing"],
+    "collision": "none"
+  },
+  "parts": [
+    {
+      "part_id": "stem",
+      "role": "primary_stalk",
+      "movable": true,
+      "detachable": false,
+      "parent_socket": null
+    },
+    {
+      "part_id": "leaf_left",
+      "role": "foliage_leaf",
+      "movable": true,
+      "detachable": false,
+      "parent_socket": "leaf_socket_left"
+    },
+    {
+      "part_id": "leaf_right",
+      "role": "foliage_leaf",
+      "movable": true,
+      "detachable": false,
+      "parent_socket": "leaf_socket_right"
+    },
+    {
+      "part_id": "flower_head",
+      "role": "blossom_center",
+      "movable": true,
+      "detachable": false,
+      "parent_socket": "stem_top"
+    },
+    {
+      "part_id": "petal_ring",
+      "role": "harvestable_petals",
+      "movable": true,
+      "detachable": true,
+      "parent_socket": "stem_top"
+    }
+  ],
+  "output": {
+    "format": "glb",
+    "relative_path": "exports/flora/garden-daisy.glb",
+    "target_engine": "godot",
+    "include_collision": false,
+    "include_rig": true
+  },
+  "budgets": {
+    "max_triangles": 12000,
+    "max_texture_size": 2048,
+    "max_vram_gb": 16.0,
+    "max_runtime_seconds": 300,
+    "max_retries": 2
+  },
+  "brief": {
+    "prompt": "strawberryhollow. A storybook woodland garden daisy with a golden domed center, creamy white rounded petals, two curved sage-green leaves, and a gentle arched stem, elevated three-quarter view against a plain warm ivory background.",
+    "style_lora_release": "strawberry-hollow-v1.1"
+  }
+}

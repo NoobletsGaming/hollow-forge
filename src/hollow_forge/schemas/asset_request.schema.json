@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/NoobletsGaming/hollow-forge/schemas/asset_request.schema.json",
+  "title": "HollowForge AssetRequest",
+  "description": "Versioned, machine-readable asset brief that drives HollowForge route selection and execution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "identity",
+    "profile",
+    "dimensions",
+    "behaviour",
+    "parts",
+    "output",
+    "budgets",
+    "brief"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1.0",
+      "description": "Semver contract version."
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_id", "family_id", "display_name", "category", "tags"],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "family_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "display_name": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": ["flora", "architecture", "prop", "furniture", "terrain", "creature"]
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "profile": {
+      "type": "string",
+      "enum": ["static", "articulated", "organic", "creature"]
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width_m", "depth_m", "height_m", "unit", "pivot"],
+      "properties": {
+        "width_m": { "type": "number", "exclusiveMinimum": 0 },
+        "depth_m": { "type": "number", "exclusiveMinimum": 0 },
+        "height_m": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "const": "meters" },
+        "pivot": {
+          "type": "string",
+          "enum": ["bottom_center", "origin", "hinge_edge", "custom"]
+        }
+      }
+    },
+    "behaviour": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rigging_mode", "movable_parts", "animations", "sockets", "collision"],
+      "properties": {
+        "rigging_mode": {
+          "type": "string",
+          "enum": ["none", "hinge_pivot", "procedural_botanical", "skeleton_auto"]
+        },
+        "movable_parts": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "animations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sockets": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "collision": {
+          "type": "string",
+          "enum": ["none", "box", "convex", "trimesh"]
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["part_id", "role", "movable", "detachable", "parent_socket"],
+        "properties": {
+          "part_id": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 },
+          "movable": { "type": "boolean" },
+          "detachable": { "type": "boolean" },
+          "parent_socket": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "relative_path", "target_engine", "include_collision", "include_rig"],
+      "properties": {
+        "format": { "type": "string", "enum": ["glb"] },
+        "relative_path": { "type": "string", "minLength": 1 },
+        "target_engine": { "type": "string", "enum": ["godot"] },
+        "include_collision": { "type": "boolean" },
+        "include_rig": { "type": "boolean" }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_triangles",
+        "max_texture_size",
+        "max_vram_gb",
+        "max_runtime_seconds",
+        "max_retries"
+      ],
+      "properties": {
+        "max_triangles": { "type": "integer", "minimum": 1 },
+        "max_texture_size": { "type": "integer", "enum": [512, 1024, 2048, 4096] },
+        "max_vram_gb": { "type": "number", "exclusiveMinimum": 0, "maximum": 16.0 },
+        "max_runtime_seconds": { "type": "integer", "minimum": 1 },
+        "max_retries": { "type": "integer", "minimum": 0, "maximum": 5 }
+      }
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt"],
+      "properties": {
+        "prompt": { "type": "string", "minLength": 1 },
+        "style_lora_release": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
